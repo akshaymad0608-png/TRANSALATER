@@ -10,7 +10,7 @@ Rosetta (https://languagetransalator.com/) runs entirely client-side in the brow
 - Video call with subtitles: share a room code and each person sees the other's speech as live translated subtitles.
 
 ## Key facts
-- Cost: 100% free — no sign-up, no API keys, no usage limit.
+- Cost: free — no sign-up, no API keys. Very long text may be limited by the third-party translation services it uses.
 - Privacy: runs in the browser; video calls are peer-to-peer; conversations are not stored on a server.
 - Platform: any modern web browser on phone or computer (Chrome/Edge recommended for voice and video).
 
@@ -31,7 +31,7 @@ English, Hindi, Gujarati, Marathi, Bengali, Punjabi, Tamil, Telugu, Kannada, Mal
 ## Frequently asked questions
 
 Q: Is Rosetta free?
-A: Yes — completely free, with no sign-up and no API keys, and no limit on how much you translate.
+A: Yes — free, with no sign-up and no API keys. Very long text may be limited by the translation services Rosetta relies on, so translate a few paragraphs at a time.
 
 Q: Is my translation private?
 A: Yes. Rosetta runs in your browser and video calls are peer-to-peer, so your conversations are not stored on any server.
