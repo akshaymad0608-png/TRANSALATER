@@ -10,7 +10,7 @@ Rosetta (https://languagetransalator.com/) runs entirely client-side in the brow
 - Video call with subtitles: share a room code and each person sees the other's speech as live translated subtitles.
 
 ## Key facts
-- Cost: 100% free — no sign-up, no API keys, no usage limit.
+- Cost: free — no sign-up, no API keys. Very long text may be limited by the third-party translation services it uses.
 - Privacy: runs in the browser; video calls are peer-to-peer; conversations are not stored on a server.
 - Languages: 40+ world and regional languages, including English, Hindi, Gujarati, Marathi, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Urdu, Arabic, Spanish, French, German, Italian, Portuguese, Russian, Chinese, Japanese, Korean and more.
 - Platform: any modern web browser on phone or computer (Chrome/Edge recommended for voice and video).
