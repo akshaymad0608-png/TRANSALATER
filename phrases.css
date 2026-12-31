@@ -1,0 +1,25 @@
+/* Phrase rows with listen, slow and copy buttons. Added by phrases.js; without
+   JavaScript the rows stay plain links into the translator. */
+.phrasebook .pb-row{display:flex;align-items:center;border-top:1px solid var(--line)}
+.phrasebook .pb-row[hidden]{display:none}
+.phrasebook .pb-row.pb-first{border-top:0}
+.phrasebook .pb-row a{flex:1;min-width:0;border-top:0}
+.pb-btns{display:flex;gap:6px;flex:none;padding-right:12px}
+.pb-btns button{min-width:44px;height:44px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:600 12.5px "Inter",system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
+.pb-btns button:hover{border-color:var(--primary)}
+.pb-btns button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.pb-btns button.on{background:var(--primary-solid);border-color:var(--primary-solid);color:#fff}
+.pb-btns svg{width:18px;height:18px}
+.pb-note{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:10px;background:var(--surface);font-size:14px}
+.phrasebook .pb-note{margin:0 12px 12px}
+.pb-find{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:400 16px "Inter",system-ui,sans-serif;margin:4px 0 0}
+.pb-find:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.pb-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pb-jump a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;color:var(--ink)}
+.sent h2{scroll-margin-top:84px}
+@media (max-width:620px){
+  .phrasebook .pb-row a{flex-direction:column;align-items:flex-start;gap:3px}
+  .phrasebook .pb-row .tr{text-align:left}
+  .pb-btns{gap:5px;padding-right:10px}
+  .pb-btns button{padding:0 6px}
+}

@@ -861,7 +861,7 @@
           </div>
         </div>
         <div class="vc-controls">
-          <span class="roompill">Room <b id="roomShow">—</b> <button onclick="copyRoomCode()" style="background:none;border:0;cursor:pointer;padding:2px 4px;border-radius:4px;color:var(--primary);display:inline-flex;align-items:center" title="Copy room code"><svg viewBox="0 0 24 24" fill="none" style="width:14px;height:14px"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M6 15H5a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v1" stroke="currentColor" stroke-width="1.7"/></svg></button></span>
+          <span class="roompill">Room <b id="roomShow">—</b> <button onclick="copyRoomCode()" style="background:none;border:0;cursor:pointer;padding:2px 4px;border-radius:4px;color:var(--primary);display:inline-flex;align-items:center" title="Copy room code"><svg viewBox="0 0 24 24" fill="none" style="width:14px;height:14px"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M6 15H5a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v1" stroke="currentColor" stroke-width="1.7"/></svg></button> <button id="vcInvite" type="button" style="background:none;border:0;cursor:pointer;padding:8px 6px;color:var(--primary);font:inherit;font-weight:600">Send link</button></span>
           <button class="ib" id="vcMic" title="Mute mic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3z" stroke="currentColor" stroke-width="1.6"/><path d="M19 11a7 7 0 01-14 0M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
           <button class="ib" id="vcCam" title="Turn camera off"><svg viewBox="0 0 24 24" fill="none"><path d="M15 10l6-3v10l-6-3M3 7a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="ib cc" id="vcCapBtn" title="Captions"><span aria-hidden="true">CC</span></button>
@@ -955,6 +955,9 @@
     <h2 class="h2">Popular translations</h2>
     <p class="chiplinks">
       <a href="/english-to-hindi-translation.html">English → Hindi</a>
+      <a href="/english-to-hindi-sentences.html">Hindi sentences</a>
+      <a href="/english-to-gujarati-sentences.html">Gujarati sentences</a>
+      <a href="/english-to-punjabi-sentences.html">Punjabi sentences</a>
       <a href="/english-to-gujarati-translation.html">English → Gujarati</a>
       <a href="/english-to-marathi-translation.html">English → Marathi</a>
       <a href="/english-to-tamil-translation.html">English → Tamil</a>
@@ -1879,6 +1882,20 @@ function copyRoomCode(){
   if(!code||code==="—"){toast("No active room");return;}
   navigator.clipboard.writeText(code).then(()=>toast("Room code copied: "+code)).catch(()=>toast(code));
 }
+/* The link opens the Video call tab with the code filled in. The other person
+   still taps Join, because camera and mic need a tap and their own language. */
+async function shareRoomLink(){
+  const code=$("roomShow").textContent;
+  if(!code||code==="—"){toast("No active room");return;}
+  const url=location.origin+"/?tab=video&room="+encodeURIComponent(code);
+  if(navigator.share){
+    try{await navigator.share({title:"Join my Rosetta video call",text:"Join my translated video call. Room code: "+code,url});return;}
+    catch(e){if(e.name==="AbortError")return;}
+  }
+  try{await navigator.clipboard.writeText(url);toast("Call link copied. Send it to the other person.");}
+  catch{toast(code);}
+}
+$("vcInvite").addEventListener("click",shareRoomLink);
 
 
 /* ================= NEW: deep-linking, remembered languages, auto-translate ================= *
@@ -1903,6 +1920,13 @@ function copyRoomCode(){
     // open a specific mode: ?tab=translate|conversation|video
     const tab = p.get("tab");
     if(tab){ const el = document.querySelector('.tab[data-view="'+tab+'"]'); if(el) el.click(); }
+
+    // invite link: ?tab=video&room=SUN472
+    const room = (p.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    if(tab === "video" && room){
+      $("vcRoom").value = room;
+      $("vcSetupNote").textContent = "You were invited to room " + room + ". Choose the language you speak, then tap Join a call.";
+    }
 
     // remember the pair whenever it changes
     srcSel.addEventListener("change", () => { try{ localStorage.setItem("rosetta_sl", srcSel.value); }catch(e){} });
